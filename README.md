@@ -1,72 +1,79 @@
-## 📚 Library Management System (Python)
+# Library Management System — Python OOP
 
-A simple and clean Library Management System built using Python, focusing on Object-Oriented Programming (OOP) concepts and real-world logic.
+A small command-line-oriented library management project built with Python classes and CSV file storage. It demonstrates basic object-oriented programming, collection management, and persistence.
 
----
+## Features
 
-## 🔍 Overview
+- Represent books with a `Book` class.
+- Manage a collection with `LibraryManager`.
+- Add a book and prevent duplicate names (case-insensitive).
+- Search for a book by name.
+- Remove a book by name.
+- Display all books.
+- Load existing records from `books.csv` when the manager is initialized.
+- Save changes to `books.csv` after adding or removing a book.
 
-- This project allows users to manage a collection of books with operations like adding, removing, searching, and displaying books.
+## Concepts demonstrated
 
-- It is designed to practice clean coding and understand how real-world systems can be implemented using Python.
+- Classes and objects
+- Encapsulation of book-management operations
+- Lists and iteration
+- Conditional logic and input validation for book names
+- CSV file reading and writing
+- Basic exception handling for missing or inaccessible CSV files
 
----
+## Project structure
 
-## ⚙️ Features
+```text
+.
+├── main.py       # Book and LibraryManager classes plus sample demo operations
+├── books.csv     # Created/updated when the program saves library data
+└── README.md
+```
 
-- 📖 Add new books  
-- ❌ Remove books  
-- 🔍 Search books  
-- 📚 Display all books  
-- 🔢 Automatic count using `len()`  
+## Run locally
 
----
+1. Install Python 3.
+2. Clone the repository and open its directory.
+3. Run:
 
-## 🧱 Concepts Used
+```bash
+python main.py
+```
 
-- Classes and Objects  
-- Encapsulation  
-- List Data Structure  
-- Conditional Logic  
+The current `main.py` runs a set of sample add, display, search, and remove operations when executed. It is **not yet an interactive menu-driven application**. The manager uses `books.csv` in the current working directory for persistence; if the file is missing, it starts with an empty collection.
 
----
+## Example: use the manager
 
-## 💡 Design Approach
-
-Instead of storing a separate variable for the number of books, the system dynamically calculates it using:
+The class can also be used directly from Python:
 
 ```python
-len(self.books)
+from main import LibraryManager
+
+library = LibraryManager()
+library.add_book("The Hobbit", "J. R. R. Tolkien", 1937)
+library.search_book("The Hobbit")
+library.display_all()
+library.remove_book("The Hobbit")
 ```
 
-### This ensures:
--  Data consistency
--  Cleaner code
-- Reduced bugs
-- Better programming practices
-##  🚀 Example Usage
-```
-library = Library()
+Note: importing `main.py` currently also runs its sample demo operations because those statements are at module level. Move the demo into an `if __name__ == "__main__":` block before using the module as an importable component.
 
-library.add_book("Book1")
-library.add_book("Book2")
+## Current limitations
 
-library.search_book("Book1")
-library.details()
-```
-## 🛠️ How to Run
-- Install Python (3.x)
-- Run the Python file:
-```python main.py```
-## 🔮 Future Improvements
-- Menu-driven CLI system
-- File handling (save/load data)
-- GUI version (Tkinter / Web App)
-- Database integration
-## 📌 Conclusion
+- There is no interactive menu yet.
+- Validation currently focuses on the book name; author and publication date are not fully validated.
+- Book names are used as the duplicate check, so different editions with the same title cannot be stored separately.
+- The CSV path is relative to the current working directory.
 
-This project demonstrates how basic programming concepts can be applied to build a structured and useful system.
+## Possible next improvements
 
-## 👨‍💻 Author
+- Put sample operations behind an `if __name__ == "__main__":` guard.
+- Add a menu-driven interface.
+- Validate author and publication date.
+- Support unique book IDs or edition details.
+- Add automated tests for add, search, remove, and CSV persistence.
+
+## Author
 
 Nikhil Kumar
